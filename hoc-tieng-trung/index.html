@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Táo Táo 中文</title>
+<meta name="claude:search" content="Trang web học tiếng Trung HSK1 đến HSK3 cho người Việt, kiểu bảng điều khiển trong khung trình duyệt dễ thương tông xanh lá với linh vật quả táo. Có học từ mới bằng thẻ, ôn tập lặp lại ngắt quãng, luyện nghe, đọc, viết theo thứ tự nét, tra từ, ngữ pháp, bài tập và truyện vui.">
+<meta name="description" content="Học tiếng Trung HSK1–HSK3: từ vựng, nghe, đọc, viết, ngữ pháp, ôn tập và truyện vui.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cpath fill='%23d9534a' d='M60 22C40 8 8 14 8 50c0 30 24 48 42 44 5-1 8-3 10-3s5 2 10 3c18 4 42-14 42-44 0-36-32-42-52-28z'/%3E%3Cpath fill='%23fbf3dc' d='M60 30C44 19 18 24 18 52c0 24 18 36 32 33 5-1 8-3 10-3s5 2 10 3c14 3 32-9 32-33 0-28-26-33-42-22z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="win">
+  <nav class="tabs" aria-label="Lối tắt">
+    <a href="#home" data-r="home"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>Bảng tin</a>
+    <a href="#tra-tu" data-r="tra-tu"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>Từ điển</a>
+    <a href="#on-tap" data-r="on-tap"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Ôn tập</a>
+  </nav>
+  <div class="bar">
+    <button class="nb" id="back" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button class="nb" id="fwd" aria-label="Tiến tới"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button class="nb" id="reload" aria-label="Về bảng tin"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
+    <form class="addr" id="search" role="search">
+      <label for="q" class="sr">Tra từ</label>
+      <span class="host">taotao.hoc/</span><input id="q" autocomplete="off" placeholder="tra từ: 苹果, pingguo, quả táo…">
+    </form>
+    <span class="streak" id="streak" title="Chuỗi ngày học liên tiếp"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg><b>0</b></span>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="app">
+    <aside class="side">
+      <a class="logo" href="#home"><span class="apple-sm"></span><span>Táo Táo<small>中文 · HSK 1–3</small></span></a>
+      <div class="lv" role="group" aria-label="Cấp độ">
+        <button data-lv="1">HSK1</button><button data-lv="2">HSK2</button><button data-lv="3">HSK3</button>
+      </div>
+      <nav id="nav"></nav>
+    </aside>
+    <main id="view" tabindex="-1"><p class="loading">Đang mở trang…</p></main>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+  <footer class="foot">Táo Táo 中文 · Tiến độ được lưu trên trình duyệt này · Nét chữ: Hanzi Writer &amp; Make Me a Hanzi</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="pop" id="pop" hidden></div>
+<script src="data.js"></script>
+<script src="vendor/hanzi-writer.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
