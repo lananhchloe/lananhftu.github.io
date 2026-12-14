@@ -19,4 +19,5 @@ pnpm-debug.log*
 .DS_Store
 
 # Astro
-.astro/.netlify
+.astro/
+.netlify
