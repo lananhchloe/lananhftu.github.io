@@ -2,6 +2,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import Stars from "../components/Stars.astro";
 import { ViewTransitions } from "astro:transitions";
 
 import { SITE_TITLE, SITE_DESCRIPTION, TRANSITION_API } from "../config";
@@ -12,17 +13,18 @@ const {
   description = SITE_DESCRIPTION,
   sideBarActiveItemID,
   ogType,
-  bleed = false, // true = page manages its own width (home hero)
+  bleed = false, // true = page manages its own width
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="pro">
+<html lang="en" data-theme="night">
   <head>
     <BaseHead title={title} description={description} image={image} , ogType={ogType} />
     {TRANSITION_API && <ViewTransitions />}
   </head>
   <body>
+    <Stars />
     <Nav active={sideBarActiveItemID} />
     <main>
       {bleed ? <slot /> : <div class="wrap page-pad"><slot /></div>}

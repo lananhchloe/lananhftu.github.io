@@ -1,0 +1,97 @@
+---
+// Playful glossy stars scattered in the page margins.
+// Positions are seeded by the page path, so each page gets its own (stable) arrangement.
+const path = Astro.url.pathname;
+let seed = [...path].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 7;
+const rand = () => {
+  seed = (seed * 16807) % 2147483647;
+  return (seed - 1) / 2147483646;
+};
+
+// red, yellow, green, blue, opal-white (like the reference sticker stars)
+const palette = [
+  { light: "#ff8a6b", base: "#f2381b", dark: "#b8200b" },
+  { light: "#fff3a0", base: "#f7cf1d", dark: "#c99a06" },
+  { light: "#7fe39a", base: "#1fa14a", dark: "#0f6b2d" },
+  { light: "#8fb8ff", base: "#1e5fe0", dark: "#123c9c" },
+  { light: "#ffffff", base: "#eef0f6", dark: "#c9ccd8", opal: true },
+];
+
+// 5-point star polygon in a 100×100 box
+const pts = Array.from({ length: 10 }, (_, i) => {
+  const a = -Math.PI / 2 + (i * Math.PI) / 5;
+  const r = i % 2 === 0 ? 46 : 21;
+  return `${(50 + r * Math.cos(a)).toFixed(1)},${(52 + r * Math.sin(a)).toFixed(1)}`;
+}).join(" ");
+const innerPts = Array.from({ length: 10 }, (_, i) => {
+  const a = -Math.PI / 2 + (i * Math.PI) / 5;
+  const r = i % 2 === 0 ? 37 : 17;
+  return `${(50 + r * Math.cos(a)).toFixed(1)},${(52 + r * Math.sin(a)).toFixed(1)}`;
+}).join(" ");
+
+// slots: mostly the left/right margins so stars never sit on top of text
+const slots = [
+  [3, 8], [10, 30], [4, 55], [12, 78], [6, 92],
+  [88, 6], [94, 24], [86, 46], [93, 68], [87, 88],
+  [48, 3],
+];
+const stars = slots
+  .filter(() => rand() > 0.25)
+  .map(([x, y], i) => ({
+    i,
+    x: x + (rand() - 0.5) * 5,
+    y: y + (rand() - 0.5) * 6,
+    size: Math.round(30 + rand() * 26),
+    rot: Math.round((rand() - 0.5) * 50),
+    t: (6 + rand() * 4).toFixed(1),
+    delay: (-rand() * 6).toFixed(1),
+    c: palette[Math.floor(rand() * palette.length)],
+    hideSm: x > 20 && x < 80,
+    side: x < 50 ? "side-l" : "side-r",
+  }));
+---
+
+<div class="star-field" aria-hidden="true">
+  {
+    stars.map((s) => {
+      const id = `st${s.i}`;
+      return (
+        <span
+          class:list={["g-star", s.side, { "hide-sm": s.hideSm }]}
+          style={`left:${s.x}%;top:${s.y}%;--s:${s.size}px;--r:${s.rot}deg;--t:${s.t}s;--delay:${s.delay}s`}
+        >
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id={`${id}-f`} x1="0.15" y1="0.05" x2="0.85" y2="1">
+                <stop offset="0" stop-color={s.c.light} />
+                <stop offset="0.45" stop-color={s.c.base} />
+                <stop offset="1" stop-color={s.c.dark} />
+              </linearGradient>
+              <radialGradient id={`${id}-h`} cx="0.38" cy="0.32" r="0.45">
+                <stop offset="0" stop-color="#fff" stop-opacity="0.75" />
+                <stop offset="1" stop-color="#fff" stop-opacity="0" />
+              </radialGradient>
+              {s.c.opal && (
+                <radialGradient id={`${id}-o`} cx="0.55" cy="0.55" r="0.5">
+                  <stop offset="0" stop-color="#ffb38a" stop-opacity="0.75" />
+                  <stop offset="0.45" stop-color="#9ec5ff" stop-opacity="0.6" />
+                  <stop offset="0.8" stop-color="#f5b8e8" stop-opacity="0.35" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </radialGradient>
+              )}
+              <clipPath id={`${id}-c`}>
+                <polygon points={pts} />
+              </clipPath>
+            </defs>
+            {/* thick round-joined stroke = soft rounded star tips */}
+            <polygon points={pts} fill={`url(#${id}-f)`} stroke={`url(#${id}-f)`} stroke-width="9" stroke-linejoin="round" />
+            {s.c.opal && <circle cx="54" cy="56" r="30" fill={`url(#${id}-o)`} clip-path={`url(#${id}-c)`} />}
+            {/* glossy rim + highlight */}
+            <polygon points={innerPts} fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="2.2" stroke-linejoin="round" />
+            <circle cx="40" cy="38" r="26" fill={`url(#${id}-h)`} clip-path={`url(#${id}-c)`} />
+          </svg>
+        </span>
+      );
+    })
+  }
+</div>

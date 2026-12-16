@@ -27,9 +27,9 @@ const params = Astro.params;
 ---
 
 <BaseLayout title={"Blog - " + params.tag} sideBarActiveItemID="blog">
-  <header class="pb-10">
+  <header class="pt-8 pb-6">
     <span class="eyebrow reveal">Tag</span>
-    <h1 class="h-section !text-[clamp(38px,6vw,68px)] mt-4 reveal">Blog - {params.tag}</h1>
+    <h1 class="h-section mt-3 reveal">Blog - {params.tag}</h1>
   </header>
   {
     page.data.length === 0 ? (

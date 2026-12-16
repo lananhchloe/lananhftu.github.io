@@ -11,147 +11,91 @@ const posts = (await getCollection("blog")).sort(
 );
 const last_posts = posts.slice(0, 3);
 
-const skills = ["Python", "SQL", "Statistical Data Analysis", "Quantitative Research", "Analytical Thinking", "WorldQuant BRAIN"];
+const experience = [
+  { role: "WorldQuant BRAIN Research Consultant", org: "WorldQuant", date: "2024 — now" },
+  { role: "Marketing Coordinator", org: "VinUni Business Insider", date: "2024" },
+  { role: "Marketing Specialist", org: "CESGLOBAL", date: "2024" },
+  { role: "Communication Department Member", org: "FTU Real Estate Club", date: "2023 — 2024" },
+];
 ---
 
-<BaseLayout sideBarActiveItemID="home" bleed>
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <div class="avatar-pro reveal">
-        <img src="/avatar.webp" width="480" height="480" alt="Portrait of Quach Pham Lan Anh" loading="eager" />
-        <span class="avatar-status" title="Open to opportunities"></span>
-      </div>
-      <span class="tag reveal">Portfolio 2026<span class="hidden sm:inline"> · Financial Data Analytics</span></span>
-      <h1 class="hero-title reveal" style="--d:.08s">
-        Hi, I'm Lan Anh. I turn <span class="serif-accent">financial data</span> into confident decisions.
-      </h1>
-      <p class="hero-sub reveal" style="--d:.16s">
-        International Economics @ Foreign Trade University · WorldQuant BRAIN Research Consultant
-      </p>
-      <div class="flex flex-wrap justify-center gap-3 mt-9 reveal" style="--d:.24s">
-        <a class="btn-pro btn-light" href="https://www.linkedin.com/in/lananhchloe" target="_blank" rel="noopener">
-          Let's connect <span class="arr">↗</span>
-        </a>
-        <a class="btn-pro btn-dark" href="/cv">View my CV</a>
-      </div>
+<BaseLayout sideBarActiveItemID="home">
+  <!-- ============ INTRO ============ -->
+  <section class="intro">
+    <div class="avatar-pro reveal">
+      <img src="/avatar.webp" width="480" height="480" alt="Portrait of Quach Pham Lan Anh" loading="eager" />
+    </div>
+    <h1 class="intro-title reveal" style="--d:.06s">
+      Hi, I'm <span class="grad-text">Lan Anh</span> <span class="wave">👋</span>
+    </h1>
+    <p class="intro-role reveal" style="--d:.12s">
+      International Economics @ Foreign Trade University · WorldQuant BRAIN Research Consultant
+    </p>
+    <p class="prose-min mt-6 reveal" style="--d:.18s">
+      As a junior at Foreign Trade University majoring in International Economics, I am deeply interested in applying data-driven methods to understand financial markets and support investment decisions. With a strong grounding in economics and quantitative analysis, I am now focusing on financial data analytics-translating complex datasets into actionable insights for valuation, portfolio strategies, and market forecasting.
+    </p>
+    <div class="link-row reveal" style="--d:.24s">
+      <a href="https://www.linkedin.com/in/lananhchloe" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/lananhchloe" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="mailto:lananhchloe1509@gmail.com">Email ↗</a>
+      <a href="/cv">Resume →</a>
     </div>
   </section>
 
-  <div class="wrap">
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about">
-      <span class="eyebrow reveal">About</span>
-      <div class="about-grid">
-        <div class="reveal">
-          <p class="statement">
-            Economics grounding. <span class="dim">Quantitative edge. Built for</span>
-            <span class="serif-accent">markets.</span>
-          </p>
-          <p class="mt-6 text-[16px] leading-relaxed text-[#b4bfd6] max-w-[560px]">
-            As a junior at Foreign Trade University majoring in International Economics, I am deeply interested in applying data-driven methods to understand financial markets and support investment decisions. With a strong grounding in economics and quantitative analysis, I am now focusing on financial data analytics-translating complex datasets into actionable insights for valuation, portfolio strategies, and market forecasting.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-6">
-            {skills.map((s) => <span class="chip">{s}</span>)}
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section">
+    <h2 class="section-title reveal">Experience</h2>
+    <div class="list-min">
+      {
+        experience.map((e) => (
+          <div class="li-min reveal">
+            <span class="li-title">{e.role}</span>
+            <span class="li-meta">{e.date}</span>
+            <span class="li-sub">{e.org}</span>
           </div>
-        </div>
+        ))
+      }
+    </div>
+  </section>
 
-        <div class="kpi-grid reveal" style="--d:.1s">
-          <div class="kpi">
-            <div class="kpi-num">Top 5%</div>
-            <div class="kpi-cap">Global · Global Alpha Competition 2025 — WorldQuant BRAIN</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-num">3.67</div>
-            <div class="kpi-cap">Cumulative GPA / 4.00</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-num">Top 10%</div>
-            <div class="kpi-cap">Vietnam · Super Alpha Competition 2025</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-num">Expert</div>
-            <div class="kpi-cap">WorldQuant certificate level</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-num">Top 5</div>
-            <div class="kpi-cap">Best Poster · International Conference</div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <!-- ============ PROJECTS ============ -->
+  <section class="section">
+    <h2 class="section-title reveal">Projects</h2>
+    <div class="list-min">
+      <ProjectCard
+        title="Demo Project 1"
+        badge="NEW"
+        desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      />
+      <ProjectCard
+        title="Demo Project 2"
+        desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      />
+      <ProjectCard
+        title="Demo Project 3"
+        badge="FOSS"
+        desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      />
+    </div>
+    <a href="/projects" class="inline-block mt-4 text-[15px] text-[#c4b5fd] hover:text-white">All projects →</a>
+  </section>
 
-    <!-- ============ PROJECTS (bento) ============ -->
-    <section class="section" id="projects">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow reveal">Selected projects</span>
-          <h2 class="h-section mt-3 reveal">Work that <span class="serif-accent">speaks</span> in numbers.</h2>
-        </div>
-        <a href="/projects" class="btn-pro btn-dark reveal">All projects <span class="arr">↗</span></a>
-      </div>
-
-      <div class="bento">
-        <ProjectCard
-          variant="featured"
-          index="#01"
-          title="Demo Project 1"
-          badge="NEW"
-          desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-        />
-        <ProjectCard
-          index="#02"
-          title="Demo Project 2"
-          delay={0.08}
-          desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-        />
-        <ProjectCard
-          variant="light"
-          index="#03"
-          title="Demo Project 3"
-          badge="FOSS"
-          delay={0.16}
-          desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-        />
-      </div>
-    </section>
-
-    <!-- ============ BLOG ============ -->
-    <section class="section" id="writing">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow reveal">Latest from blog</span>
-          <h2 class="h-section mt-3 reveal">Notes &amp; <span class="serif-accent">insights.</span></h2>
-        </div>
-      </div>
-      <div class="row-list">
-        {
-          last_posts.map((post) => (
-            <HorizontalCard
-              title={post.data.title}
-              desc={post.data.description}
-              url={"/blog/" + createSlug(post.data.title, post.slug)}
-              target="_self"
-              badge={post.data.badge}
-              meta={dayjs(post.data.pubDate).format("MMM D, YYYY")}
-            />
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- ============ CTA ============ -->
-    <section class="cta reveal">
-      <span class="tag !bg-white/10 !text-white !border-white/30">Open to opportunities</span>
-      <h2 class="cta-title mt-5">Let's build something<br />with <span class="serif-accent">data.</span></h2>
-      <p class="cta-sub">Internships, research collaborations, or a chat about quant &amp; financial analytics.</p>
-      <div class="flex flex-wrap justify-center gap-3">
-        <a class="btn-pro btn-light" href="mailto:lananhchloe1509@gmail.com">Email me <span class="arr">↗</span></a>
-        <a class="btn-pro !bg-[#05070d]/80 !text-white" href="https://www.linkedin.com/in/lananhchloe" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <div class="cta-giant" aria-hidden="true">LAN ANH</div>
-    </section>
-  </div>
+  <!-- ============ BLOG ============ -->
+  <section class="section">
+    <h2 class="section-title reveal">Latest from blog</h2>
+    <div class="list-min">
+      {
+        last_posts.map((post) => (
+          <HorizontalCard
+            title={post.data.title}
+            desc={post.data.description}
+            url={"/blog/" + createSlug(post.data.title, post.slug)}
+            target="_self"
+            badge={post.data.badge}
+            meta={dayjs(post.data.pubDate).format("MMM YYYY")}
+          />
+        ))
+      }
+    </div>
+  </section>
 </BaseLayout>

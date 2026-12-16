@@ -7,17 +7,18 @@ const links = [
 ];
 ---
 
-<nav class="nav" aria-label="Main">
-  <a href="/" class="nav-brand" aria-label="Lan Anh — home">
-    <span class="nav-mark">LA</span>
-    <span>Lan Anh</span>
-  </a>
-  {
-    links.map((l) => (
-      <a href={l.href} class:list={["nav-link", { "is-active": l.id === active }]} aria-current={l.id === active ? "page" : undefined}>
-        {l.label}
-      </a>
-    ))
-  }
-  <a href="mailto:lananhchloe1509@gmail.com" class="nav-cta">Contact</a>
-</nav>
+<header class="wrap">
+  <nav class="nav-min" aria-label="Main">
+    <a href="/" class="nav-name">Lan Anh <span>✦</span></a>
+    <div class="nav-links">
+      {
+        links.map((l) => (
+          <a href={l.href} class:list={{ "is-active": l.id === active }} aria-current={l.id === active ? "page" : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+      <a href="mailto:lananhchloe1509@gmail.com">Contact</a>
+    </div>
+  </nav>
+</header>
